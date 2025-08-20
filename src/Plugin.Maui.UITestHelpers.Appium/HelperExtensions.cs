@@ -298,6 +298,10 @@ namespace Plugin.Maui.UITestHelpers.Appium
         /// <returns>true if the soft keyboard is shown; otherwise, false.</returns>
         public static bool IsKeyboardShown(this IApp app)
         {
+            // No virtual keyboard concept on desktop drivers; avoid unsupported command.
+            if (OperatingSystem.IsMacOS() || OperatingSystem.IsMacCatalyst() || OperatingSystem.IsWindows())
+                return false;
+
             var response = app.CommandExecutor.Execute("isKeyboardShown", ImmutableDictionary<string, object>.Empty);
             var responseValue = response?.Value ?? false;
             return (bool)responseValue;
